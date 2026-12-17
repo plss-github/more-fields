@@ -26,7 +26,9 @@ final class QuestionTypeExtraDataConfig implements JsonFieldInterface
     // Nome fixo usado na serialização
     public const FIELD_ID = 'field_id';
 
-    public function __construct(private readonly ?int $field_id = null) {}
+    public function __construct(private readonly ?int $field_id = null)
+    {
+    }
 
     #[Override]
     public static function jsonDeserialize(array $data): self

@@ -38,7 +38,7 @@ final class Api
         global $DB;
 
         $result = [];
-        foreach ($DB->request([
+        $records = $DB->request([
             'SELECT'     => ['d.id', 'd.label'],
             'DISTINCT'   => true,
             'FROM'       => FieldDefinition::getTable() . ' AS d',
@@ -49,7 +49,8 @@ final class Api
             ],
             'WHERE'      => ['d.is_active' => 1, 'c.is_active' => 1, 'i.itemtype' => $itemtype, 'd.type' => self::TEXT_TYPES],
             'ORDER'      => 'd.label',
-        ]) as $row) {
+        ]);
+        foreach ($records as $row) {
             $result[(int) $row['id']] = (string) $row['label'];
         }
 
@@ -111,7 +112,7 @@ final class Api
         global $DB;
 
         $result = [];
-        foreach ($DB->request([
+        $records = $DB->request([
             'SELECT'     => ['d.id', 'd.label', 'd.type', 'd.config'],
             'DISTINCT'   => true,
             'FROM'       => FieldDefinition::getTable() . ' AS d',
@@ -122,7 +123,8 @@ final class Api
             ],
             'WHERE'      => ['d.is_active' => 1, 'c.is_active' => 1, 'i.itemtype' => $itemtype],
             'ORDER'      => 'd.label',
-        ]) as $row) {
+        ]);
+        foreach ($records as $row) {
             $result[(int) $row['id']] = [
                 'label'  => (string) $row['label'],
                 'type'   => (string) $row['type'],

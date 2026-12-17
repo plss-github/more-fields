@@ -87,7 +87,7 @@ final class QuestionType extends AbstractQuestionType implements ConditionValueT
             if (!$DB->tableExists('glpi_plugin_morefields_containerfielditemtypes')) {
                 return $cache;
             }
-            foreach ($DB->request([
+            $records = $DB->request([
                 'SELECT'     => ['d.id', 'd.label'],
                 'DISTINCT'   => true,
                 'FROM'       => 'glpi_plugin_morefields_fielddefinitions AS d',
@@ -98,7 +98,8 @@ final class QuestionType extends AbstractQuestionType implements ConditionValueT
                 ],
                 'WHERE'      => ['d.is_active' => 1, 'c.is_active' => 1, 'i.itemtype' => self::DESTINATION_ITEMTYPES],
                 'ORDER'      => 'd.label',
-            ]) as $row) {
+            ]);
+            foreach ($records as $row) {
                 $cache[(int) $row['id']] = (string) $row['label'];
             }
         } catch (\Throwable) {

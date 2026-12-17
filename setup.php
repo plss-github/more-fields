@@ -97,11 +97,12 @@ function plugin_morefields_register_form_types(): void
     $types->registerPluginCategory(new \GlpiPlugin\Morefields\Form\QuestionTypeCategory());
     $types->registerPluginQuestionType(new \GlpiPlugin\Morefields\Form\QuestionType());
 
-    foreach ([
+    $destinations = [
         new \Glpi\Form\Destination\FormDestinationTicket(),
         new \Glpi\Form\Destination\FormDestinationChange(),
         new \Glpi\Form\Destination\FormDestinationProblem(),
-    ] as $destination) {
+    ];
+    foreach ($destinations as $destination) {
         $dest->registerPluginCommonITILConfigField(
             $destination::class,
             new \GlpiPlugin\Morefields\Form\DestinationField(),

@@ -130,12 +130,13 @@ class Choice extends AdminItem
         $in_use   = [];
         $field_ids = FieldDefinition::getIdsUsingList($list_id);
         if ($field_ids !== []) {
-            foreach ($DB->request([
+            $records = $DB->request([
                 'SELECT'  => ['v_int', new \Glpi\DBAL\QueryExpression('COUNT(*) AS n')],
                 'FROM'    => 'glpi_plugin_morefields_values',
                 'WHERE'   => ['plugin_morefields_fielddefinitions_id' => $field_ids, 'v_int' => array_map(static fn($r) => (int) $r['id'], $rows)],
                 'GROUPBY' => 'v_int',
-            ]) as $r) {
+            ]);
+            foreach ($records as $r) {
                 $in_use[(int) $r['v_int']] = (int) $r['n'];
             }
         }

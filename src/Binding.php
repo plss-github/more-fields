@@ -207,12 +207,13 @@ final class Binding
         global $DB;
 
         $result = [];
-        foreach ($DB->request([
+        $records = $DB->request([
             'SELECT'     => ['i.plugin_morefields_containerfields_id AS cf_id', 'i.itemtype'],
             'FROM'       => self::TABLE_ITEMTYPES . ' AS i',
             'INNER JOIN' => [self::TABLE_FIELDS . ' AS cf' => ['ON' => ['cf' => 'id', 'i' => 'plugin_morefields_containerfields_id']]],
             'WHERE'      => ['cf.plugin_morefields_containers_id' => $container_id],
-        ]) as $row) {
+        ]);
+        foreach ($records as $row) {
             $result[(int) $row['cf_id']][] = $row['itemtype'];
         }
 
