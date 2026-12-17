@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  PLUGIN_NAME: ${{ github.event.repository.name }}
+  PLUGIN_NAME: morefields
 jobs:
   analyze:
     uses: ./.github/workflows/analyze.yml
