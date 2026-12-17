@@ -18,4 +18,7 @@
 use GlpiPlugin\Morefields\AdminForm;
 use GlpiPlugin\Morefields\ChoiceList;
 
+// Mesmo direito exigido por AdminForm (mantido aqui para ficar explícito no endpoint).
+Session::checkRight('config', READ);
+
 AdminForm::list(ChoiceList::class, 'choicelist');

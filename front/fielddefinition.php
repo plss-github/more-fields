@@ -18,4 +18,7 @@
 use GlpiPlugin\Morefields\AdminForm;
 use GlpiPlugin\Morefields\FieldDefinition;
 
+// Mesmo direito exigido por AdminForm (mantido aqui para ficar explícito no endpoint).
+Session::checkRight('config', READ);
+
 AdminForm::list(FieldDefinition::class, 'fielddefinition');

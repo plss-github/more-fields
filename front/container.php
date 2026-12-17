@@ -18,4 +18,7 @@
 use GlpiPlugin\Morefields\AdminForm;
 use GlpiPlugin\Morefields\Container;
 
+// Mesmo direito exigido por AdminForm (mantido aqui para ficar explícito no endpoint).
+Session::checkRight('config', READ);
+
 AdminForm::list(Container::class, 'container');
