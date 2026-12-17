@@ -29,6 +29,11 @@ final class Injector
         static $done = [];
 
         $item = $params['item'] ?? null;
+        if ($item instanceof \AuthLDAP) {
+            LdapMapping::postItemForm($item);
+
+            return;
+        }
         if (!$item instanceof CommonDBTM || !in_array($item::class, Binding::getBoundItemtypes('dom'), true)) {
             return;
         }
@@ -60,6 +65,8 @@ final class Injector
         $answers = $item->input['_morefields_answers'] ?? null;
         unset($item->input['_morefields_answers']);
         $answer_writes = is_array($answers) && $answers !== [] ? Saver::prepareAnswers($item, $answers) : [];
+        // Valores lidos do LDAP nesta requisição (importação/sincronização/login): ver LdapMapping.
+        $answer_writes += LdapMapping::takePending($item);
 
         $posted = $item->input['_morefields'] ?? null;
         if (!$adding && !is_array($posted)) {

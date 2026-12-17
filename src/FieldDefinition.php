@@ -277,6 +277,7 @@ class FieldDefinition extends AdminItem
     {
         global $DB;
         $DB->delete('glpi_plugin_morefields_values', ['plugin_morefields_fielddefinitions_id' => $this->getID()]);
+        LdapMapping::purgeField((int) $this->getID());
 
         // Liga o campo a blocos: remove as ligações com seus itens e regras.
         $cf_ids = array_column(iterator_to_array($DB->request([

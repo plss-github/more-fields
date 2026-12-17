@@ -18,9 +18,10 @@
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Morefields\Binding;
 use GlpiPlugin\Morefields\Injector;
+use GlpiPlugin\Morefields\LdapMapping;
 use GlpiPlugin\Morefields\Menu;
 
-define('PLUGIN_MOREFIELDS_VERSION', '1.3.0');
+define('PLUGIN_MOREFIELDS_VERSION', '1.4.0');
 define('PLUGIN_MOREFIELDS_MIN_GLPI', '11.0.0');
 define('PLUGIN_MOREFIELDS_MAX_GLPI', '11.0.99');
 
@@ -47,6 +48,12 @@ function plugin_init_morefields()
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['morefields'][$itemtype]      = [Injector::class, 'itemPurge'];
     }
     $PLUGIN_HOOKS[Hooks::ITEM_TRANSFER]['morefields'] = [Injector::class, 'itemTransfer'];
+
+    // Mapeamento atributo do LDAP -> campo do plugin no usuário (aba "Usuários" do servidor LDAP).
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['morefields']['AuthLDAP'] = [LdapMapping::class, 'preItemUpdate'];
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['morefields']['AuthLDAP']      = [LdapMapping::class, 'itemPurge'];
+    $PLUGIN_HOOKS[Hooks::RETRIEVE_MORE_FIELD_FROM_LDAP]['morefields'] = [LdapMapping::class, 'moreFields'];
+    $PLUGIN_HOOKS[Hooks::RETRIEVE_MORE_DATA_FROM_LDAP]['morefields']  = [LdapMapping::class, 'moreData'];
 
     if (Session::getLoginUserID()) {
         $PLUGIN_HOOKS[Hooks::POST_ITEM_FORM]['morefields'] = [Injector::class, 'postItemForm'];

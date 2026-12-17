@@ -88,6 +88,18 @@ Permite preencher campos do More Fields a partir de um formulário do catálogo 
 - Respostas do formulário ignoram regras de visibilidade/somente leitura (quem preenche o formulário não vê a tela do item). Obrigatoriedade da pergunta funciona normalmente.
 - Testado no GLPI 11.0.9. A API de Formulários é recente e pode mudar entre versões.
 
+## Mapeamento LDAP / AD (campos do usuário)
+
+Em **Configurar > Autenticação > Diretório LDAP > (servidor) > aba Usuários** aparece o bloco
+**Campos adicionais (More Fields)**, com uma linha por campo do plugin que vale para *Usuário*
+(tipos texto, número, decimal, URL, data, data e hora, sim/não e listas). Informe o atributo do
+LDAP/AD (ex.: `company`, `extensionAttribute1`) ou uma expressão com `%{atributo}`, como nos campos
+nativos. O valor é gravado na importação, na sincronização e no login do usuário.
+
+- Atributo vazio no LDAP limpa o campo; campo sem mapa nunca é alterado.
+- Listas casam pelo **nome** da opção (sem diferenciar maiúsculas); sem correspondência, fica vazio.
+- Datas aceitam o formato do LDAP (`20260131120000.0Z`).
+
 ## Fora do MVP
 
 Histórico de alterações dos valores, valor padrão, massive actions, import/export, tradução de rótulos,

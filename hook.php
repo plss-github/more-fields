@@ -101,6 +101,15 @@ function plugin_morefields_install()
             PRIMARY KEY (`id`),
             KEY `plugin_morefields_containers_id` (`plugin_morefields_containers_id`),
             KEY `plugin_morefields_containerfields_id` (`plugin_morefields_containerfields_id`)",
+        // 1.4.0: atributo do LDAP que preenche cada campo do usuário, por servidor LDAP
+        'glpi_plugin_morefields_ldapmappings' => "
+            `id` int {$sign} NOT NULL AUTO_INCREMENT,
+            `authldaps_id` int {$sign} NOT NULL DEFAULT 0,
+            `plugin_morefields_fielddefinitions_id` int {$sign} NOT NULL DEFAULT 0,
+            `ldap_field` varchar(255) NOT NULL DEFAULT '',
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `server_field` (`authldaps_id`, `plugin_morefields_fielddefinitions_id`),
+            KEY `plugin_morefields_fielddefinitions_id` (`plugin_morefields_fielddefinitions_id`)",
         // Armazenamento único e tipado: sem DDL em runtime, sem classes geradas.
         'glpi_plugin_morefields_values' => "
             `id` bigint {$sign} NOT NULL AUTO_INCREMENT,
