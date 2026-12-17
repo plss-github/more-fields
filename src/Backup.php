@@ -94,6 +94,14 @@ final class Backup
     /**
      * Caminho de um backup pelo nome. Só aceita nomes simples gerados pelo plugin (sem diretórios).
      *
+     * O nome passa por uma expressão regular estrita (sem barras nem pontos soltos) e o caminho final
+     * precisa estar dentro da pasta de backups: por isso o retorno deixa de ser "contaminado" para o Psalm.
+     *
+     * @psalm-taint-escape file
+     * @psalm-taint-escape ssrf
+     * @psalm-taint-escape header
+     * @psalm-taint-escape url_path
+     *
      * @throws \RuntimeException
      */
     public static function resolve(string $name): string
@@ -105,8 +113,14 @@ final class Backup
         if (!is_file($path)) {
             throw new \RuntimeException('backup não encontrado');
         }
+        // defesa em profundidade: link simbólico não pode levar para fora da pasta de backups
+        $real = realpath($path);
+        $base = realpath(self::dir());
+        if ($real === false || $base === false || dirname($real) !== $base) {
+            throw new \RuntimeException('nome de arquivo de backup inválido');
+        }
 
-        return $path;
+        return $real;
     }
 
     /**
@@ -179,6 +193,7 @@ final class Backup
             foreach (array_keys($counts) as $table) {
                 $DB->doQuery('DELETE FROM ' . $DB::quoteName($table));
             }
+            /** @var array<string, list<array<string, mixed>>> $buffers */
             $buffers = [];
             $flush = static function (string $table) use (&$buffers, $DB): void {
                 if (empty($buffers[$table])) {

@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Morefields\Binding;
 use GlpiPlugin\Morefields\Saver;
 
 Session::checkLoginUser();
@@ -22,11 +23,19 @@ Session::checkLoginUser();
 $itemtype = (string) ($_POST['itemtype'] ?? '');
 $items_id = (int) ($_POST['items_id'] ?? 0);
 
-if (!is_a($itemtype, CommonDBTM::class, true)) {
+// Só tipos de item que têm campos do plugin: a classe vem da lista do próprio plugin, nunca do POST.
+$allowed = null;
+foreach (Binding::getBoundItemtypes() as $candidate) {
+    if ($candidate === $itemtype && is_a($candidate, CommonDBTM::class, true)) {
+        $allowed = $candidate;
+        break;
+    }
+}
+if ($allowed === null) {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
 
-$item = new $itemtype();
+$item = new $allowed();
 if (!$item->getFromDB($items_id)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
